@@ -1,6 +1,5 @@
 =1073 Robot Reference Architecture / Standard Design Requirements=
-1073 Systems Team
-
+'''1073 Systems Team'''
 
 =Purpose=
 	The purpose of this document is to provide a collection of standard design requirements that generally apply to all competition robot systems built by team 1073 regardless of the specifics of the contest. By specifying and following these standard design requirements and eliminating superfluous variations between robots we can work much faster and in parallel between all technical teams and avoid miscommunications, misunderstandings and design practices that don’t allow us to take maximum advantage of the skills and capabilities of our whole technical team.
