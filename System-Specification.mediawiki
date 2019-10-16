@@ -1,5 +1,5 @@
 Robot specification by sub-system
-* [[Power-Wiring-Specification|"Power & Wiring"]]
-* [[Network-Specification|"Network"]]
+* [[Power-Wiring-Specification|"Robot Power & Wiring"]]
+* [[Network-Specification|"Robot Networking"]]
 * [[CAN-Sub-system | "CAN Sub-system"]]
 * [[Vision-Sub-system | "Vision Sub-system"]]
