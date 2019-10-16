@@ -13,27 +13,21 @@
 
 
 
-Core Electrical System: Follows requirements of game manual rules but also adds the following elements that are always present.
-
-	= Radio VRM is used *ONLY* for the Radio and Bling power.
-	= Radio power is provided through the PoE cable and secondarily through the barrel connector. (double power)
-	= System always includes industrial ethernet switch (100Mbps) with wide voltage-range operation for minimal brownout powered from separate PDP port
-		= Ethernet switch power is a 5A snap fuse protected PDP port, over 18Gua wire
-		= Rationale: This supports robust co-processor expansion on the robot and trivial/fast debugging of co-processors, radios and Rio in the pits or in queue with a single cable.
-	= Co-Processor modules are powered directly from separate PDP ports as custom circuits and include a *local* regulator for power. They are not powered from VRMs. 5V modules can often be powered by this part: https://www.pololu.com/product/2574 for brown-out free operation. Co-processor modules are powered from a 5A snap fuse protected PDP port, over 18Gua wire.
-
-	= Power wires from the PDP to load devices will be twisted into a tight twist with an electric driver/screwdriver before being installed  on robot. All long runs of power cables must be fully twisted.
-
-	= Motor controller modules are to *always* be placed directly adjacent to the motor they control. Motor leads to motor controller should be a minimal possible length. Power leads from PDP to motor controller should be twisted. This is especially important for CAN based motor controllers which also offer limit switch and encoder inputs that are then directly adjacent to the mechanism they are controlling.
-
-	= Motor controller modules for mechanisms that are far away from the PDP should be routed as CAN harnessing + power leads to motor modules. The modules should be *on* or directly adjacent to the remote mechanism they are controlling with minimal length motor-side wires. Never mount a motor controller in the base of the robot and run long motor leads out to a remote motor.
-
-	= Essentially First offers us a robot control system that is “Network + Power” this is how all high-end systems are designed. We should use it and make our robot intrinsically modular by routing “Network + Power” to where it is needed and not sticking all motor controllers into the chassis. This has other secondary benefits: It allows a mechanism to be prototyped on the bench and run by a roadkill system /w RIO and PDP. It can be completely tested without taking up a robot and then (if it follows conventions) mounted with confidence and controlled easily. It allows mechanisms to be removed for
+= Core Electrical System:=
+Follows requirements of game manual rules but also adds the following elements that are always present.
+* Radio VRM is used *ONLY* for the Radio and Bling power.
+* Radio power is provided through the PoE cable and secondarily through the barrel connector. (double power)
+*System always includes industrial ethernet switch (100Mbps) with wide voltage-range operation for minimal brownout powered from separate PDP port
+**Ethernet switch power is a 5A snap fuse protected PDP port, over 18Gua wire
+**Rationale: This supports robust co-processor expansion on the robot and trivial/fast debugging of co-processors, radios and Rio in the pits or in queue with a single cable.
+*Co-Processor modules are powered directly from separate PDP ports as custom circuits and include a *local* regulator for power. They are not powered from VRMs. 5V modules can often be powered by this part: https://www.pololu.com/product/2574 for brown-out free operation. Co-processor modules are powered from a 5A snap fuse protected PDP port, over 18Gua wire.
+*Power wires from the PDP to load devices will be twisted into a tight twist with an electric driver/screwdriver before being installed  on robot. All long runs of power cables must be fully twisted.
+*Motor controller modules are to *always* be placed directly adjacent to the motor they control. Motor leads to motor controller should be a minimal possible length. Power leads from PDP to motor controller should be twisted. This is especially important for CAN based motor controllers which also offer limit switch and encoder inputs that are then directly adjacent to the mechanism they are controlling.
+*Motor controller modules for mechanisms that are far away from the PDP should be routed as CAN harnessing + power leads to motor modules. The modules should be *on* or directly adjacent to the remote mechanism they are controlling with minimal length motor-side wires. Never mount a motor controller in the base of the robot and run long motor leads out to a remote motor.
+*Essentially First offers us a robot control system that is “Network + Power” this is how all high-end systems are designed. We should use it and make our robot intrinsically modular by routing “Network + Power” to where it is needed and not sticking all motor controllers into the chassis. This has other secondary benefits: It allows a mechanism to be prototyped on the bench and run by a roadkill system /w RIO and PDP. It can be completely tested without taking up a robot and then (if it follows conventions) mounted with confidence and controlled easily. It allows mechanisms to be removed for
 repair and quickly replaced in competition while broken mechanisms are tested, etc. 
 
-
-
-CAN ID Assignment Rules:
+=CAN ID Assignment Rules:=
 	= PDP Reserved: CAN ID = 0
 	= PCM Reserved: CAN ID = 1
 	= Primary Drive System: CAN ID = [4,5,6,7,8,9,10,11]
@@ -42,8 +36,7 @@ CAN ID Assignment Rules:
 	= Secondary Mechanism: CAN ID = [ 17, 18, 19, 20, 21]
 	= Tertiary Mechanism: CAN ID = [22, 23, 24, 25]
 
-
-IP Address Assignment Rules:
+=IP Address Assignment Rules:=
 	= Fixed IP addresses on all robot and drive-station systems as allowed by rules.
 	= Robot Network is 10.10.73.xxx
 	= Robot Network Netmask is 255.0.0.0
@@ -54,13 +47,13 @@ IP Address Assignment Rules:
 	= Secondary Co-Processor IP: 10.10.73.4
 	= Drive Station IP: 10.10.73.10
 
-IP Port Assignment Rules: Follows requirements of game manual rules.
+=IP Port Assignment Rules:= 
+Follows requirements of game manual rules.
 	= Video Feedback Stream #1 IP-Port 5801, UDP
 	= Video Feedback Stream #2 IP-Port 5802, UDP
 	= Video Feedback Stream #3 IP-Port 5803, UDP
 
-
-Network Tables Design Rules:
+=Network Tables Design Rules:=
 	= The primary network table server is on the RIO by default / design of WPILib.
 	= Telemetry from robot-side subsystems is loaded into this network table server at 10.10.73.2 on the robot.
 	= Co-processors (like vision) will provide rate-limited data updates into separate tables using the RIO default server to limit load.
