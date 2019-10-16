@@ -1,1 +1,1 @@
-Welcome to the 1073SystemSpecifications wiki!
+Welcome to the 1073 System Specifications wiki!
