@@ -1,2 +1,3 @@
-: [Design-Principles-and-Guidelines](Design-Principles-and-Guidelines)
-:: [CAN-Sub-system](CAN-Sub-system)
+* [Design Guidelines](Design-Principles-and-Guidelines)
+* [System Specification](System-Specification)
+* [System Requirements]
